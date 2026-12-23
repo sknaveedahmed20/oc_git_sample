@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-git
+  labels:
+    app: hello-git
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-git
+  template:
+    metadata:
+      labels:
+        app: hello-git
+    spec:
+      containers:
+      - name: web
+        image: registry.access.redhat.com/ubi9/httpd-24
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi
